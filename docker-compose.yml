@@ -1,0 +1,11 @@
+services:
+  tapso:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:10000"
+    env_file:
+      - .env
+    environment:
+      PORT: 10000
+      NODE_ENV: production
